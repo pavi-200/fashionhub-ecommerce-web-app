@@ -1,0 +1,105 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FashionHub Store</title>
+</head>
+<body>
+
+<h1>👗 FashionHub - Online Fashion Store</h1>
+
+<input type="text"
+       id="searchBox"
+       placeholder="🔍 Search Products..."
+       onkeyup="searchProducts()">
+
+<br><br>
+
+<div id="productList">
+
+<p class="product">👕 T-Shirt - ₹799
+<button onclick="addToCart('T-Shirt',799)">Add to Cart</button>
+</p>
+
+<p class="product">👖 Jeans - ₹1499
+<button onclick="addToCart('Jeans',1499)">Add to Cart</button>
+</p>
+
+<p class="product">👔 Shirt - ₹999
+<button onclick="addToCart('Shirt',999)">Add to Cart</button>
+</p>
+
+<p class="product">👟 Shoes - ₹2499
+<button onclick="addToCart('Shoes',2499)">Add to Cart</button>
+</p>
+
+<p class="product">⌚ Watch - ₹1999
+<button onclick="addToCart('Watch',1999)">Add to Cart</button>
+</p>
+
+<p class="product">🧥 Jacket - ₹2999
+<button onclick="addToCart('Jacket',2999)">Add to Cart</button>
+</p>
+
+<p class="product">👜 Handbag - ₹1799
+<button onclick="addToCart('Handbag',1799)">Add to Cart</button>
+</p>
+
+<p class="product">🕶️ Sunglasses - ₹899
+<button onclick="addToCart('Sunglasses',899)">Add to Cart</button>
+</p>
+
+</div>
+
+<br>
+
+<a href="cart.html">
+<button>🛒 View Cart</button>
+</a>
+
+<script>
+
+function searchProducts() {
+
+    let input =
+    document.getElementById("searchBox")
+    .value.toLowerCase();
+
+    let products =
+    document.getElementsByClassName("product");
+
+    for(let i = 0; i < products.length; i++) {
+
+        let text =
+        products[i].innerText.toLowerCase();
+
+        if(text.includes(input))
+            products[i].style.display = "";
+        else
+            products[i].style.display = "none";
+    }
+}
+
+function addToCart(name, price) {
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push({
+        name: name,
+        price: price
+    });
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert(name + " added to cart");
+}
+
+</script>
+
+</body>
+</html>
+```

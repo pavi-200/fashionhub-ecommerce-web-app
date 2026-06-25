@@ -1,0 +1,68 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+</head>
+<body>
+
+<h1>🛒 Shopping Cart</h1>
+
+<div id="items"></div>
+
+<h2 id="bill"></h2>
+
+<h3>Select Payment Method</h3>
+
+<select id="payment">
+    <option>UPI</option>
+    <option>Credit Card</option>
+    <option>Debit Card</option>
+    <option>Cash On Delivery</option>
+</select>
+
+<br><br>
+
+<button onclick="placeOrder()">
+Place Order
+</button>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let total = 0;
+
+cart.forEach(item => {
+
+    document.getElementById("items").innerHTML +=
+    `<p>${item.name} - ₹${item.price}</p>`;
+
+    total += item.price;
+});
+
+document.getElementById("bill").innerHTML =
+"Total Bill: ₹" + total;
+
+function placeOrder() {
+
+    let paymentMethod =
+    document.getElementById("payment").value;
+
+    alert(
+        "✅ Order Placed Successfully!\n\n" +
+        "Total Bill: ₹" + total +
+        "\nPayment Method: " + paymentMethod
+    );
+
+    localStorage.removeItem("cart");
+
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
+```
